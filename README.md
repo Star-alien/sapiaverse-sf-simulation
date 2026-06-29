@@ -13,7 +13,7 @@ A demographically grounded simulation of 30 San Francisco residents voting on a 
 ## Setup
 
 ```bash
-git clone https://github.com/remi-sky/sapiaverse-sf-simulation
+git clone https://github.com/Star-alien/sapiaverse-sf-simulation
 cd sapiaverse-sf-simulation
 pip install -r requirements.txt
 ```
