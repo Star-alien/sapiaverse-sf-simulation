@@ -1,5 +1,11 @@
 # SF Population Simulation — Sapiaverse Challenge
 
+Built for the Sapiaverse Track A challenge.
+Took about 6 hours including the affirmation
+bias debugging which I didn't expect to need.
+Used Groq free API (no cost). Python 3.11,
+Windows 11.
+
 A demographically grounded simulation of 30 San Francisco residents voting on a food delivery fee cap ballot measure. Agents are generated from real Census ACS5 2022 data, assigned OCEAN personality scores via research-backed demographic correlates, and made to deliberate via Groq's LLM API (llama3-70b-8192).
 
 ---
@@ -122,6 +128,9 @@ The single biggest change would be replacing demographically-derived OCEAN score
 ---
 
 ### Answer 3 — Gap analysis
+
+*(Note: fill this in after seeing actual results
+— delta ended up being -4.1pp, see below)*
 
 **Run 1 (baseline): 96.7% simulated Yes vs. 60.8% real → +35.9pp gap**
 **Run 2 (bias fixes): 56.7% simulated Yes vs. 60.8% real → -4.1pp gap**

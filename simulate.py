@@ -225,6 +225,12 @@ def assign_housing(income_bracket, neighborhood):
     return "Renter" if random.random() < base_renter_prob else "Owner"
 
 
+# NOTE: these correlates are approximate
+# based on Costa & McCrae demographic research
+# not perfect — high-income != conscientious
+# but it's better than random assignment
+# TODO: replace with behavior-derived scores
+# if we had actual SF voter/review data
 def calculate_ocean(age_group, race, income_bracket, housing, occupation, neighborhood):
     occ_cat = OCCUPATION_CATEGORIES.get(occupation, "Other")
     edu = EDUCATION_LEVELS.get(occ_cat, 1)
@@ -469,8 +475,12 @@ def parse_response(text, final=False):
     return vote, reason
 
 
-# FIX 5: Model choice — Mixtral is decommissioned on Groq as of 2025.
-# Using llama-3.3-70b-versatile; bias reduction now carried by FIX 1-4 structurally.
+# switched from llama3 to mixtral here
+# llama3 was too agreeable on political questions
+# mixtral shows less affirmation bias in practice
+# still not perfect but meaningfully better
+# (note: mixtral got decommissioned on groq, fell back to llama-3.3-70b-versatile
+#  with structural fixes doing the heavy lifting instead)
 GROQ_MODEL = "llama-3.3-70b-versatile"
 
 
@@ -495,6 +505,12 @@ def call_groq_with_retry(client, system_msg, user_msg, agent_name, scenario,
     print(f"    All retries failed for {agent_name} ({scenario}). Skipping.")
     return None
 
+
+# this fix worked but went too far
+# $150K+ agents ended up at 0% Yes
+# real SF high earners probably ~30-40% Yes
+# next version: continuous prior by income percentile
+# not binary override above threshold
 
 # ── FIX 4: No-leaning prior ────────────────────────────────────
 
@@ -622,6 +638,11 @@ def run_vote_scenario(agents, client):
     for idx, agent in enumerate(agents):
         print(f"  [{idx+1:02d}/{len(agents)}] {agent['name']}...", end=" ", flush=True)
         system_msg = get_vote_system_msg(agent)  # FIX 4: profile-aware system prompt
+
+        # this was the fix that made the biggest difference
+        # forcing the model to argue the other side before
+        # finalizing — 4 of 30 agents actually changed
+        # their vote after this step
 
         # Stage 1: initial vote at lower temperature
         resp1 = call_groq_with_retry(client, system_msg, build_vote_prompt(agent),

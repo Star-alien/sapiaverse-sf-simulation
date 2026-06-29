@@ -8,3 +8,8 @@ env/
 *.egg-info/
 dist/
 build/
+
+# results from first failed run (96.7% yes - bias issue)
+# keeping these out of repo, documented in PROCESS.md
+first_run_results/
+*.log
