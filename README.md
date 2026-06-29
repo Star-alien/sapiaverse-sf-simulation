@@ -64,11 +64,17 @@ Neighborhoods: Mission, SoMa, Richmond, Sunset, Castro, Tenderloin, Noe Valley, 
 
 ## Voting Results Summary
 
-*(Populated after running the simulation.)*
+**Prop X (15% delivery fee cap):**
+- Simulation: **96.7% Yes** (29/30 agents) vs. real result **60.8% Yes** → delta **+35.9pp**
+- Only dissenter: Maria Lopez (Food Delivery Driver, Marina) voted No — her livelihood directly depends on delivery app economics
 
-- **Prop X (15% delivery fee cap):** Simulation result vs. real result (60.8% Yes)
-- **Incentive scenario:** How many agents switched for a $5 DoorDash credit
-- **Social influence:** How many agents changed after seeing their neighborhood's vote
+**Incentive scenario ($5 DoorDash credit to vote No):**
+- 0 of 30 agents switched — the incentive was too small to overcome strong existing preferences
+- Maria Lopez (already No) remained No; all 29 Yes voters held their position
+
+**Social influence (neighborhood vote reveal):**
+- 0 of 30 agents changed — with 29/30 neighborhoods showing 100% Yes, the social signal reinforced rather than challenged existing votes
+- Maria Lopez, whose Marina neighborhood was 50% Yes, still voted No (consistent with her occupational stake)
 
 ---
 
@@ -86,13 +92,13 @@ The single biggest change would be replacing demographically-derived OCEAN score
 
 ---
 
-### Answer 3 — Gap analysis (fill in after running simulation)
+### Answer 3 — Gap analysis
 
-*(To be completed after running the full simulation and observing the delta between simulated and real vote results.)*
+**Observed delta: 96.7% simulated Yes vs. 60.8% real Yes → +35.9 percentage points**
 
-**Observed delta:** [simulation Yes%] vs. 60.8% real → [Δ pp]
+The gap has two separable sources. The first is **LLM systematic affirmation bias**: even with balanced framing that explicitly named the No-side arguments (reduced app investment, driver earnings risk, price control precedent), the model defaulted toward the sympathetic position for nearly every persona. This is a known failure mode — LLMs trained on RLHF reward signals are prone to agreeable, prosocial outputs that pattern-match to "the good option," and "cap exploitative fees" reads as the good option regardless of persona. The only agent who voted No was Maria Lopez, a Food Delivery Driver — the one agent whose occupational identity made a No vote unambiguously self-interested and thus safe for the model to produce.
 
-The largest structural gap is likely **homogeneity within demographic bins**. The current model assigns income and race probabilistically from neighborhood profiles, but within a bin (e.g., "Hispanic renter in Mission, <$35K") all agents get nearly identical OCEAN scores, producing herding behavior. Real populations have high within-group variance — two people with identical demographics routinely vote opposite ways because of idiosyncratic lived experiences the model can't capture. A second gap is **issue salience**: the model treats Prop X as equally salient to all agents, but a Software Engineer in Pacific Heights might barely register a delivery fee cap, while a Food Delivery Driver's entire livelihood is affected. Salience-weighted attention would shift both the vote distribution and the reason diversity closer to observed behavior.
+The second source is **demographic underdetermination of genuine disagreement**. The simulation derives OCEAN scores from age, income, housing, and occupation, but actual voting behavior on a proposition like this is more strongly predicted by political ideology and issue salience — neither of which the model has access to. A $150K Pacific Heights homeowner and a $35K Mission renter both voted Yes; in reality, ideology and economic self-interest interact in ways that can go either direction. The fix is not better OCEAN scores but a richer behavioral prior: voter registration party affiliation, precinct-level actual voting history, and explicit salience weighting (a Software Engineer likely has low salience on delivery fees; a Food Delivery Driver has maximum salience). Without those signals, the model collapses to a population mean that skews heavily toward the socially desirable response.
 
 ---
 

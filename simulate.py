@@ -5,6 +5,7 @@ via Groq LLM, and analyzes behavioral patterns.
 """
 
 import os
+import sys
 import json
 import time
 import random
@@ -13,6 +14,10 @@ import pandas as pd
 import numpy as np
 from groq import Groq
 from dotenv import load_dotenv
+
+# Force UTF-8 output on Windows so box-drawing characters don't crash cp1252
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 load_dotenv()
 
@@ -400,7 +405,9 @@ Behavioral profile: {agent['behavioral_profile']}
 
 San Francisco is voting on Proposition X: a cap on third-party food delivery app fees (DoorDash, Uber Eats) at 15%.
 
-Would you vote Yes or No? Give your single most important reason in one sentence.
+Context: Apps currently charge restaurants 15-30% per order. A Yes vote caps that at 15%, keeping more revenue with restaurants. A No vote lets the market set fees; opponents argue caps reduce app investment, may cut driver pay, and set a precedent for government price controls.
+
+Based on your specific life situation — your income, your job, whether you use these apps, and your values — would you vote Yes or No? Some people in your situation would vote Yes; others would vote No. Give your single most important reason.
 
 Respond in exactly this format:
 VOTE: [Yes/No]
@@ -459,7 +466,7 @@ def call_groq_with_retry(client, system_msg, user_msg, agent_name, scenario, max
     for attempt in range(max_retries):
         try:
             completion = client.chat.completions.create(
-                model="llama3-70b-8192",
+                model="llama-3.3-70b-versatile",
                 messages=[
                     {"role": "system", "content": system_msg},
                     {"role": "user",   "content": user_msg},
