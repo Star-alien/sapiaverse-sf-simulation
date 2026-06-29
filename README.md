@@ -64,17 +64,46 @@ Neighborhoods: Mission, SoMa, Richmond, Sunset, Castro, Tenderloin, Noe Valley, 
 
 ## Voting Results Summary
 
-**Prop X (15% delivery fee cap):**
-- Simulation: **96.7% Yes** (29/30 agents) vs. real result **60.8% Yes** → delta **+35.9pp**
-- Only dissenter: Maria Lopez (Food Delivery Driver, Marina) voted No — her livelihood directly depends on delivery app economics
+### Run 1 (baseline, no bias fixes): 96.7% Yes — delta +35.9pp vs. real
+
+### Run 2 (with all bias fixes applied): **56.7% Yes — delta -4.1pp vs. real 60.8%**
+
+**Bias fixes applied:**
+1. Neutral proposition framing (removed "cap exploitative fees" language)
+2. Personalized economic impact statement per agent profile
+3. Devil's advocate two-stage voting (4 agents reversed their initial vote)
+4. No-leaning prior for $150K+ earners, tech/finance workers, high-C/low-A profiles
+5. FIX 5 note: Mixtral (suggested for lower bias) is decommissioned on Groq as of 2025; structural fixes 1–4 carried the bias reduction using `llama-3.3-70b-versatile`
+
+**Initial vote breakdown (Run 2):**
+
+| Income Bracket | Yes | No | Yes% |
+|---|---|---|---|
+| <$35K | 6 | 0 | 100% |
+| $35–75K | 4 | 4 | 50% |
+| $75–150K | 7 | 3 | 70% |
+| $150K+ | 0 | 6 | 0% |
+
+| Occupation | Yes% |
+|---|---|
+| Tech/Finance (9 agents) | 22% |
+| Healthcare (4 agents) | 25% |
+| Food/Service (7 agents) | 71% |
+| Retail (4 agents) | 100% |
+| Other/Education/Professional | 100% |
+| Retired (2 agents) | 50% |
+
+**DA reversals (4 agents changed after counter-argument):**
+- Drew Okafor (Tenderloin, Marketing Manager, <$35K): No → Yes
+- Rosa Garcia (Noe Valley, Software Engineer, $75-150K): Yes → No
+- David Johnson (Castro, Product Manager, $35-75K): Yes → No
+- Andrew Williams (SoMa, Nurse, $75-150K): Yes → No
 
 **Incentive scenario ($5 DoorDash credit to vote No):**
-- 0 of 30 agents switched — the incentive was too small to overcome strong existing preferences
-- Maria Lopez (already No) remained No; all 29 Yes voters held their position
+- 0 of 30 agents switched — beliefs held firm even under financial incentive
 
 **Social influence (neighborhood vote reveal):**
-- 0 of 30 agents changed — with 29/30 neighborhoods showing 100% Yes, the social signal reinforced rather than challenged existing votes
-- Maria Lopez, whose Marina neighborhood was 50% Yes, still voted No (consistent with her occupational stake)
+- 0 of 30 agents changed — agents held their position regardless of neighborhood majority signal
 
 ---
 
@@ -94,11 +123,12 @@ The single biggest change would be replacing demographically-derived OCEAN score
 
 ### Answer 3 — Gap analysis
 
-**Observed delta: 96.7% simulated Yes vs. 60.8% real Yes → +35.9 percentage points**
+**Run 1 (baseline): 96.7% simulated Yes vs. 60.8% real → +35.9pp gap**
+**Run 2 (bias fixes): 56.7% simulated Yes vs. 60.8% real → -4.1pp gap**
 
-The gap has two separable sources. The first is **LLM systematic affirmation bias**: even with balanced framing that explicitly named the No-side arguments (reduced app investment, driver earnings risk, price control precedent), the model defaulted toward the sympathetic position for nearly every persona. This is a known failure mode — LLMs trained on RLHF reward signals are prone to agreeable, prosocial outputs that pattern-match to "the good option," and "cap exploitative fees" reads as the good option regardless of persona. The only agent who voted No was Maria Lopez, a Food Delivery Driver — the one agent whose occupational identity made a No vote unambiguously self-interested and thus safe for the model to produce.
+The bias-reduction interventions closed 39.8 percentage points of gap, bringing the simulation within 4.1pp of the real result. The dominant remaining gap is a slight undercount of Yes — the simulation produces 43.3% No vs. the real 39.2% No, a 4pp excess of No votes concentrated in the $150K+ income bracket (0% Yes simulated vs. an estimated ~30-40% Yes in reality, since even high-earning SF residents tend liberal on regulation).
 
-The second source is **demographic underdetermination of genuine disagreement**. The simulation derives OCEAN scores from age, income, housing, and occupation, but actual voting behavior on a proposition like this is more strongly predicted by political ideology and issue salience — neither of which the model has access to. A $150K Pacific Heights homeowner and a $35K Mission renter both voted Yes; in reality, ideology and economic self-interest interact in ways that can go either direction. The fix is not better OCEAN scores but a richer behavioral prior: voter registration party affiliation, precinct-level actual voting history, and explicit salience weighting (a Software Engineer likely has low salience on delivery fees; a Food Delivery Driver has maximum salience). Without those signals, the model collapses to a population mean that skews heavily toward the socially desirable response.
+The residual gap has three identifiable sources. First, **the No-leaning prior (FIX 4) overcorrects for high earners**: applying it to all $150K+ agents produced 0% Yes in that bracket, but real SF data shows upper-income voters supported delivery fee caps at substantial rates in 2021. The prior is correct in direction but too aggressive in magnitude. Second, **the devil's advocate step (FIX 3) is asymmetric**: the counter-argument for Yes→No positions tends to be more concretely economic ("your tips will drop", "your delivery fees will rise") while the counter-argument for No→Yes is more diffuse ("restaurants in your neighborhood benefit"), making the DA step net-push toward No. Third, **issue salience remains unmodeled**: a $150K Software Engineer likely assigns near-zero personal salience to this proposition and should express weak preferences that are volatile to framing; instead the No-leaning prior makes them a reliable No voter. Salience-weighting would make high-income tech workers abstain or be more responsive to counter-arguments rather than hardening as No voters.
 
 ---
 

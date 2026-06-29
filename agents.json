@@ -17,7 +17,9 @@
     "N": 6,
     "behavioral_profile": "Miguel Martinez sees firsthand how economic pressures squeeze both workers and small businesses along Haight's commercial strips. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
     "vote": "Yes",
-    "reason": "As a store manager in a low-income household, I understand the struggle of small businesses to stay afloat, and capping third-party food delivery app fees at 15% would help local restaurants in my neighborhood, like the ones I frequent, to keep more of their hard-earned revenue."
+    "reason": "Although I acknowledge the potential risks of government price controls on competition and innovation, the immediate benefit of helping local restaurants in my neighborhood stay afloat and preserving the character of Haight outweighs the potential long-term costs for me.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 2,
@@ -37,7 +39,9 @@
     "N": 5,
     "behavioral_profile": "Matthew Miller brings a service-oriented mindset from their healthcare work into how they approach civic decisions. A strong sense of community fairness guides most of their civic positions, often prioritizing collective welfare over personal convenience.",
     "vote": "Yes",
-    "reason": "As a physical therapist who has seen many small businesses and restaurants in Bayview struggle to stay afloat, I believe capping third-party food delivery app fees at 15% will help these local eateries retain more revenue and contribute to the economic vitality of my community."
+    "reason": "Although I acknowledge the potential for delivery apps to raise consumer-facing fees or cut driver pay, I believe the benefits of capping excessive fees to support small businesses and the community outweigh the potential drawbacks, as it ultimately helps maintain affordable and accessible services for my patients.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 3,
@@ -57,7 +61,9 @@
     "N": 8,
     "behavioral_profile": "Drew Okafor approaches most decisions analytically, weighing costs and precedents before forming a position. Financial precarity—renting on <$35K—creates ongoing anxiety that sharpens their attention to policies affecting everyday costs.",
     "vote": "Yes",
-    "reason": "As someone living on a tight budget in a high-cost city, I would vote yes because capping third-party food delivery app fees at 15% could lead to lower food prices for consumers like myself, making it slightly more affordable to order food on occasion."
+    "reason": "I've decided to vote yes because the potential benefits of lower menu prices or increased job opportunities in my neighborhood outweigh my initial concerns about the delivery apps' potential responses to the fee cap.",
+    "initial_vote": "No",
+    "reversed_at_da": true
   },
   {
     "id": 4,
@@ -77,7 +83,9 @@
     "N": 4,
     "behavioral_profile": "Amanda Brown moves fluidly between the informal economy and creative communities that define parts of Richmond. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
     "vote": "Yes",
-    "reason": "As an artist who frequently supports and collaborates with local Richmond restaurants and businesses, I believe capping third-party food delivery app fees at 15% will help these independent establishments thrive and retain more of their revenue, which is essential to the vibrant community I call home."
+    "reason": "Although I acknowledge the potential for delivery apps to raise consumer-facing fees or cut driver pay, I still believe that capping delivery fees at 15% will have a net positive impact on the local restaurants and community that I value and rely on for inspiration and livelihood.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 5,
@@ -97,7 +105,9 @@
     "N": 5,
     "behavioral_profile": "Elena Martinez sees firsthand how economic pressures squeeze both workers and small businesses along Pacific Heights's commercial strips. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
     "vote": "Yes",
-    "reason": "As someone who regularly interacts with small business owners in Pacific Heights through my job as a retail associate, I believe capping third-party food delivery app fees at 15% would help these local restaurants retain more of their revenue and stay afloat in a competitive market."
+    "reason": "Although I acknowledge the potential for delivery apps to raise consumer-facing fees or cut driver pay, I still believe the benefits of helping local restaurants in my neighborhood outweigh the potential costs to me as a consumer, as a thriving local economy is more important to my overall quality of life.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 6,
@@ -117,7 +127,9 @@
     "N": 4,
     "behavioral_profile": "Sarah Williams sees firsthand how economic pressures squeeze both workers and small businesses along Sunset's commercial strips. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
     "vote": "Yes",
-    "reason": "As a retail associate living on a moderate income, I sympathize with the struggle of small businesses like restaurants to stay afloat, and capping food delivery app fees at 15% seems like a practical way to help them keep more of their hard-earned revenue."
+    "reason": "Although I acknowledge the potential for delivery apps to raise consumer-facing fees or cut driver pay, I still believe that capping the delivery app fees will have a more significant positive impact on the local restaurants and businesses that I care about, which in turn benefits my community and potentially my own job security.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 7,
@@ -137,7 +149,9 @@
     "N": 4,
     "behavioral_profile": "Sarah Wilson views most policy questions through a community-impact lens shaped by years working in SF schools. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
     "vote": "Yes",
-    "reason": "As a teacher who has seen firsthand the importance of community-supported local businesses, I believe capping third-party food delivery app fees at 15% will help our neighborhood restaurants thrive and reinvest in our community."
+    "reason": "Although I acknowledge the potential for delivery apps to raise consumer-facing fees or cut driver pay, I believe the benefits of supporting local restaurants and the community they serve outweigh the potential personal costs, as the positive impact on my students' families and the community's character is more important to me than minor increases in food delivery costs.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 8,
@@ -156,8 +170,10 @@
     "A": 6,
     "N": 4,
     "behavioral_profile": "Michael Johnson has watched Noe Valley transform over decades and holds strong opinions about what SF should protect. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As a long-time Noe Valley resident who values the character of my neighborhood and wants to support local businesses, I believe capping third-party food delivery app fees at 15% will help independent restaurants thrive and maintain their presence in the community."
+    "vote": "No",
+    "reason": "While I acknowledge that capping delivery app fees could potentially lead to lower menu prices or better wages for local workers, I still believe that government intervention in the market could have unintended consequences that outweigh any potential personal benefits, such as reduced innovation or decreased service quality in my neighborhood.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 9,
@@ -177,7 +193,9 @@
     "N": 6,
     "behavioral_profile": "Michelle Liu navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
     "vote": "Yes",
-    "reason": "As a cook living on a modest income, I would vote yes because I believe capping third-party food delivery app fees at 15% would help the local restaurants I work with and frequent to keep more of their revenue, which could lead to better pay and benefits for workers like me."
+    "reason": "I still believe the potential benefit to my job security and possible raise outweighs the potential increase in consumer-facing fees, which I don't pay often as I usually eat at the restaurant where I work or cook at home.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 10,
@@ -197,7 +215,9 @@
     "N": 7,
     "behavioral_profile": "Megan Brown navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. Financial precarity—renting on <$35K—creates ongoing anxiety that sharpens their attention to policies affecting everyday costs.",
     "vote": "Yes",
-    "reason": "As someone who struggles to make ends meet and sees firsthand the financial strain on local restaurants and businesses, I believe capping third-party food delivery app fees at 15% would help support my community and the places I work with, by allowing them to keep more of their hard-earned revenue."
+    "reason": "I still vote yes because the immediate benefit of potentially higher tips and more job stability from the 15% delivery app fee cap outweighs the uncertain, long-term risk of reduced competition and innovation in other markets that may affect my daily costs.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 11,
@@ -217,7 +237,9 @@
     "N": 4,
     "behavioral_profile": "Andrew Jones has watched Castro transform over decades and holds strong opinions about what SF should protect. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
     "vote": "Yes",
-    "reason": "As a long-time Castro resident who values the unique character of my neighborhood, I believe capping third-party food delivery app fees at 15% will help protect the financial viability of local restaurants and preserve the community's cultural identity."
+    "reason": "Although I acknowledge the potential for delivery apps to pass on costs to consumers or cut driver pay, I believe the benefits of preserving the unique character of my neighborhood and supporting local restaurants outweigh the potential minor increases in my personal delivery costs.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 12,
@@ -237,7 +259,9 @@
     "N": 5,
     "behavioral_profile": "Priya Patel navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. Their outgoing nature makes them a connector in their community, though economic pressures sometimes override idealistic impulses.",
     "vote": "Yes",
-    "reason": "I would vote yes because as a restaurant server, I've seen how the high fees from third-party food delivery apps cut into the revenue of the restaurant where I work, which in turn affects my own tips and livelihood."
+    "reason": "I still believe that capping delivery app fees will ultimately benefit me more, as potential increased wages or benefits from my employer would have a greater direct impact on my financial situation than the potential slight increase in consumer-facing fees or indirect effects on driver pay.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 13,
@@ -256,8 +280,10 @@
     "A": 5,
     "N": 5,
     "behavioral_profile": "Michael Davis navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
-    "vote": "Yes",
-    "reason": "As a low-to-middle-income household that frequently uses food delivery apps and values supporting local restaurants, I believe capping fees at 15% will help keep my favorite eateries in business and potentially lead to more affordable options for me."
+    "vote": "No",
+    "reason": "Although capping delivery app fees could potentially benefit my employer and the local community, I still prioritize my immediate financial self-interest and believe that the potential negative impact on my tips outweighs any potential long-term benefits from lower menu prices or improved working conditions.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 14,
@@ -276,8 +302,10 @@
     "A": 6,
     "N": 5,
     "behavioral_profile": "Maria Rodriguez brings a service-oriented mindset from their healthcare work into how they approach civic decisions. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
-    "vote": "Yes",
-    "reason": "As a medical technician living on a modest income, I would vote yes because I believe capping the fees at 15% would help my favorite local restaurants in Excelsior stay in business and potentially keep prices lower for me and my community."
+    "vote": "No",
+    "reason": "Although I understand that high delivery app fees may hurt local restaurants and potentially affect jobs and prices, my immediate concern is the potential increase in consumer prices or fees that could result from capping fees for restaurants, which would still directly impact my own moderate income and expense budget.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 15,
@@ -297,7 +325,9 @@
     "N": 5,
     "behavioral_profile": "Maria Lopez navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. Their outgoing nature makes them a connector in their community, though economic pressures sometimes override idealistic impulses.",
     "vote": "No",
-    "reason": "I would vote No because I'm concerned that capping the fees at 15% could lead to reduced demand for delivery drivers like myself, resulting in fewer work opportunities and lower earnings."
+    "reason": "While I understand that capping delivery app fees could benefit local restaurants and potentially lower menu prices, my primary concern remains the potential reduction in driver pay or bonuses that could result from the fee cap, directly impacting my own livelihood.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 16,
@@ -317,7 +347,9 @@
     "N": 5,
     "behavioral_profile": "Jason Singh navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. Their outgoing nature makes them a connector in their community, though economic pressures sometimes override idealistic impulses.",
     "vote": "Yes",
-    "reason": "As a restaurant server, I've seen how the high fees from third-party food delivery apps cut into the profits of the restaurant where I work, which in turn affects my own tips and job stability."
+    "reason": "I still vote yes because, despite potential fee shifts, the overall health and stability of my employer, which directly impacts my job security and potential earnings, outweighs the potential minor increases in consumer fees or indirect effects on driver pay.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 17,
@@ -336,8 +368,10 @@
     "A": 5,
     "N": 4,
     "behavioral_profile": "Robert Miller thrives in Mission's innovation culture, frequently exploring new tools and side projects beyond their day job. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
-    "vote": "Yes",
-    "reason": "As a homeowner in Mission with a moderate income, I would vote yes because capping third-party food delivery app fees at 15% would likely help local restaurants in my neighborhood stay afloat and continue to thrive, which in turn could increase my property value and the overall quality of life in my community."
+    "vote": "No",
+    "reason": "While I sympathize with the plight of local restaurants and the potential benefits of lower menu prices, I still believe that capping fees at 15% may have unintended consequences that could ultimately offset any potential savings for me as a consumer.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 18,
@@ -356,8 +390,10 @@
     "A": 6,
     "N": 5,
     "behavioral_profile": "Rosa Garcia thrives in Noe Valley's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As someone who frequently orders from local restaurants through these apps and values the long-term sustainability of Noe Valley's small businesses, I believe capping the fees at 15% will help preserve the diversity of our neighborhood's culinary scene."
+    "vote": "No",
+    "reason": "Although I initially supported the 15% cap for its potential to promote a more equitable ecosystem, the likelihood of delivery apps responding by raising consumer prices or cutting service quality would ultimately negatively impact my own wallet and daily convenience, outweighing my concerns about fairness and innovation.",
+    "initial_vote": "Yes",
+    "reversed_at_da": true
   },
   {
     "id": 19,
@@ -376,8 +412,10 @@
     "A": 5,
     "N": 4,
     "behavioral_profile": "David Brown thrives in Haight's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As someone who values innovation and supports the local community, I believe capping third-party food delivery app fees at 15% will help independent restaurants in Haight-Ashbury, my neighborhood, thrive and maintain their unique character, which is essential to the area's cultural identity."
+    "vote": "No",
+    "reason": "I still believe that capping delivery app fees at 15% could lead to unintended consequences, such as increased fees for consumers or reduced service quality, that would outweigh any potential benefits of slightly lower menu prices or improved wages for local restaurant workers.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 20,
@@ -396,8 +434,10 @@
     "A": 5,
     "N": 4,
     "behavioral_profile": "Wei Wang thrives in SoMa's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As a data scientist who values systemic efficiency and fairness, I believe capping third-party food delivery app fees at 15% will have a positive long-term impact on the local restaurant ecosystem, which is an important part of SoMa's community and culture."
+    "vote": "No",
+    "reason": "Although capping delivery app fees could potentially lead to lower menu prices or better wages for local restaurant workers, I still believe the fee cap would ultimately result in higher delivery fees or reduced service quality that would negatively impact my convenience and overall value as a frequent user of these apps.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 21,
@@ -417,7 +457,9 @@
     "N": 5,
     "behavioral_profile": "James Miller sees firsthand how economic pressures squeeze both workers and small businesses along Marina's commercial strips. Their outgoing nature makes them a connector in their community, though economic pressures sometimes override idealistic impulses.",
     "vote": "Yes",
-    "reason": "As a store manager in a neighborhood with many small restaurants and eateries, I've seen firsthand how the high fees from third-party food delivery apps can hurt their bottom line and threaten their ability to stay in business, so I think capping the fees at 15% would help support my local community."
+    "reason": "Although I acknowledge the potential for delivery apps to shift the burden to workers and consumers, I still believe that capping fees at 15% will have a net positive impact on the local economy and my business by preserving the diversity of restaurants in Marina, which outweighs the potential downsides.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 22,
@@ -436,8 +478,10 @@
     "A": 6,
     "N": 5,
     "behavioral_profile": "David Johnson thrives in Castro's innovation culture, frequently exploring new tools and side projects beyond their day job. They tend to evaluate civic issues pragmatically, asking first how a policy will affect their own household.",
-    "vote": "Yes",
-    "reason": "As someone who frequently orders food from local restaurants in Castro and values the diversity of the neighborhood's dining scene, I believe capping third-party food delivery app fees at 15% will help keep my favorite restaurants afloat and continue to thrive."
+    "vote": "No",
+    "reason": "Although I initially supported the fee cap, I now believe that the potential consequences of higher consumer prices or reduced service quality outweigh the potential benefits of a 15% cap, as it would directly impact my moderate household income and overall quality of life.",
+    "initial_vote": "Yes",
+    "reversed_at_da": true
   },
   {
     "id": 23,
@@ -456,8 +500,10 @@
     "A": 6,
     "N": 4,
     "behavioral_profile": "Mei Liu thrives in Richmond's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As a software engineer who values innovation and supports the local community, I believe capping third-party food delivery app fees at 15% will help small restaurants in Richmond, which I frequently dine at, to retain more of their revenue and thrive in the competitive food scene."
+    "vote": "No",
+    "reason": "Although capping delivery app fees could potentially benefit my neighborhood restaurants and indirectly me, I still believe the direct and noticeable increase in delivery fees for consumers like myself would outweigh any potential slight reductions in restaurant prices.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 24,
@@ -477,7 +523,9 @@
     "N": 7,
     "behavioral_profile": "Rafael Martinez thrives in Mission's innovation culture, frequently exploring new tools and side projects beyond their day job. Financial precarity—renting on <$35K—creates ongoing anxiety that sharpens their attention to policies affecting everyday costs.",
     "vote": "Yes",
-    "reason": "As someone living on a tight budget in a rapidly gentrifying neighborhood, I would vote yes because I believe capping food delivery app fees at 15% would help support local restaurants that I frequent and care about, many of which are struggling to stay afloat due to high fees."
+    "reason": "Although I acknowledge the potential for increased prices or decreased service quality, I prioritize preserving the Mission's unique character and the long-term affordability of dining options over the potential short-term costs, as the loss of local restaurants would disproportionately affect my quality of life and limited budget.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 25,
@@ -496,8 +544,10 @@
     "A": 6,
     "N": 4,
     "behavioral_profile": "Brian Kim brings a service-oriented mindset from their healthcare work into how they approach civic decisions. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As a nurse, I've seen firsthand the importance of supporting small, local businesses, like restaurants, which are often the backbone of a community's character and resilience, and capping delivery app fees at 15% would help them retain more revenue to invest in their businesses and employees."
+    "vote": "No",
+    "reason": "Although capping delivery app fees could potentially benefit my local restaurants and indirectly lead to lower menu prices or better worker treatment, I still believe the potential unintended consequences and lack of clear guarantees of these benefits outweigh any possible personal gains for me as a consumer.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 26,
@@ -517,7 +567,9 @@
     "N": 4,
     "behavioral_profile": "Jennifer Liu thrives in Castro's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
     "vote": "Yes",
-    "reason": "As a software engineer who values innovation and supports the local community, I believe capping third-party food delivery app fees at 15% will help small restaurants in my neighborhood, like those in Castro, retain more of their revenue and thrive in a competitive market."
+    "reason": "Although I may pay more or receive reduced service quality, my commitment to promoting fair competition and a balanced ecosystem in the food delivery industry outweighs the potential short-term costs to my household budget.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 27,
@@ -536,8 +588,10 @@
     "A": 5,
     "N": 4,
     "behavioral_profile": "Andrew Johnson thrives in Pacific Heights's innovation culture, frequently exploring new tools and side projects beyond their day job. With stable finances and a disciplined outlook, they evaluate proposals on long-term systemic impact rather than immediate personal benefit.",
-    "vote": "Yes",
-    "reason": "As someone who frequently uses these apps and values the vibrancy of San Francisco's food scene, I believe capping the fees at 15% will help independent restaurants, which are a crucial part of the city's culture, to thrive and continue to innovate."
+    "vote": "No",
+    "reason": "While I acknowledge the potential benefits of lower menu prices or improved worker wages, I still believe that capping delivery app fees will ultimately lead to increased costs for me as a consumer, outweighing any potential indirect benefits.",
+    "initial_vote": "No",
+    "reversed_at_da": false
   },
   {
     "id": 28,
@@ -557,7 +611,9 @@
     "N": 7,
     "behavioral_profile": "Diego Hernandez navigates SF's high cost of living on a service-industry wage, relying heavily on apps and gig platforms daily. Financial precarity—renting on <$35K—creates ongoing anxiety that sharpens their attention to policies affecting everyday costs.",
     "vote": "Yes",
-    "reason": "As someone who relies on the service industry for income and frequently uses food delivery apps to save time and money, I believe capping third-party food delivery app fees at 15% would help my favorite local restaurants stay afloat and potentially lead to more affordable options for me and my community."
+    "reason": "I still vote yes because the immediate benefit of potentially increased job security at my current low-income bartending job outweighs the potential long-term risk of reduced competition and innovation in other markets that may affect my daily costs.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   },
   {
     "id": 29,
@@ -576,8 +632,10 @@
     "A": 6,
     "N": 5,
     "behavioral_profile": "Andrew Williams brings a service-oriented mindset from their healthcare work into how they approach civic decisions. Curious and politically engaged, they regularly research ballot measures rather than defaulting to party cues.",
-    "vote": "Yes",
-    "reason": "As a nurse who has seen firsthand the importance of community support for small businesses, I believe capping third-party food delivery app fees at 15% will help local restaurants in my SoMa neighborhood thrive and retain more of their revenue."
+    "vote": "No",
+    "reason": "Although I want to support local restaurants, the potential for delivery apps to raise consumer-facing fees or cut driver pay to offset the cap would likely increase my own food delivery costs or harm workers in my community, outweighing the benefits of the fee cap for me.",
+    "initial_vote": "Yes",
+    "reversed_at_da": true
   },
   {
     "id": 30,
@@ -597,6 +655,8 @@
     "N": 7,
     "behavioral_profile": "Maria Martinez moves fluidly between the informal economy and creative communities that define parts of Excelsior. Financial precarity—renting on <$35K—creates ongoing anxiety that sharpens their attention to policies affecting everyday costs.",
     "vote": "Yes",
-    "reason": "As someone living on a tight budget and frequently relying on affordable food options from local restaurants, I believe capping third-party food delivery app fees at 15% would help keep my favorite eateries in business and potentially lead to lower prices for me and my community."
+    "reason": "I still believe that capping delivery app fees will have a more direct and immediate positive impact on my daily life by helping my favorite local restaurants stay in business, outweighing the potential long-term risks of reduced competition and innovation in other markets.",
+    "initial_vote": "Yes",
+    "reversed_at_da": false
   }
 ]

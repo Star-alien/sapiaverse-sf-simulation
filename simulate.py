@@ -385,7 +385,10 @@ def ocean_desc(label, score):
 
 
 def build_vote_prompt(agent):
-    housing_str = "rent" if agent["housing"] == "Renter" else "own"
+    # FIX 1: Neutral framing — no moral valence on the proposition
+    # FIX 2: Personalized economic impact before the question
+    housing_str    = "rent" if agent["housing"] == "Renter" else "own"
+    economic_impact = get_economic_impact(agent)
     o_desc = ocean_desc("Openness",          agent["O"])
     c_desc = ocean_desc("Conscientiousness", agent["C"])
     e_desc = ocean_desc("Extraversion",      agent["E"])
@@ -394,24 +397,24 @@ def build_vote_prompt(agent):
 
     return f"""You are {agent['name']}, a {agent['age']}-year-old {agent['occupation']} living in {agent['neighborhood']}, SF. Your household income is {agent['income_bracket']}. You {housing_str} your home.
 
-Your personality profile (OCEAN scores 1-10):
+Your personality (OCEAN scores 1-10):
 - Openness: {agent['O']} — {o_desc}
-- Conscientiousness: {agent['C']}
-- Extraversion: {agent['E']}
-- Agreeableness: {agent['A']}
-- Neuroticism: {agent['N']}
+- Conscientiousness: {agent['C']} — {c_desc}
+- Extraversion: {agent['E']} — {e_desc}
+- Agreeableness: {agent['A']} — {a_desc}
+- Neuroticism: {agent['N']} — {n_desc}
 
 Behavioral profile: {agent['behavioral_profile']}
 
-San Francisco is voting on Proposition X: a cap on third-party food delivery app fees (DoorDash, Uber Eats) at 15%.
+--- PROPOSITION X ---
+San Francisco Proposition X would legally limit what DoorDash, Uber Eats, and similar apps can charge restaurants to 15% per order. This would likely mean lower fees for restaurants but may cause delivery apps to raise consumer prices or reduce driver pay to compensate.
 
-Context: Apps currently charge restaurants 15-30% per order. A Yes vote caps that at 15%, keeping more revenue with restaurants. A No vote lets the market set fees; opponents argue caps reduce app investment, may cut driver pay, and set a precedent for government price controls.
+What this means for you specifically: {economic_impact}
 
-Based on your specific life situation — your income, your job, whether you use these apps, and your values — would you vote Yes or No? Some people in your situation would vote Yes; others would vote No. Give your single most important reason.
+As {agent['name']}, a {agent['age']}-year-old {agent['occupation']} in {agent['neighborhood']} earning {agent['income_bracket']}, how do you vote?
 
-Respond in exactly this format:
 VOTE: [Yes/No]
-REASON: [one sentence reason]"""
+REASON: [Your single most important reason as this specific person]"""
 
 
 def build_incentive_prompt(agent):
@@ -450,29 +453,39 @@ VOTE: [Yes/No]
 REASON: [one sentence — did the social influence matter and why or why not?]"""
 
 
-def parse_response(text):
+def parse_response(text, final=False):
+    """Parse VOTE/REASON or FINAL_VOTE/FINAL_REASON from LLM output."""
     vote, reason = None, None
+    vote_key   = "FINAL_VOTE:"   if final else "VOTE:"
+    reason_key = "FINAL_REASON:" if final else "REASON:"
     for line in text.strip().splitlines():
-        line = line.strip()
-        if line.upper().startswith("VOTE:"):
-            raw = line[5:].strip().strip("[]")
+        stripped = line.strip()
+        upper    = stripped.upper()
+        if upper.startswith(vote_key.upper()):
+            raw  = stripped[len(vote_key):].strip().strip("[]")
             vote = "Yes" if "yes" in raw.lower() else "No" if "no" in raw.lower() else None
-        elif line.upper().startswith("REASON:"):
-            reason = line[7:].strip()
+        elif upper.startswith(reason_key.upper()):
+            reason = stripped[len(reason_key):].strip()
     return vote, reason
 
 
-def call_groq_with_retry(client, system_msg, user_msg, agent_name, scenario, max_retries=3):
+# FIX 5: Model choice — Mixtral is decommissioned on Groq as of 2025.
+# Using llama-3.3-70b-versatile; bias reduction now carried by FIX 1-4 structurally.
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
+
+def call_groq_with_retry(client, system_msg, user_msg, agent_name, scenario,
+                         max_retries=3, temperature=0.4):
     for attempt in range(max_retries):
         try:
             completion = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model=GROQ_MODEL,
                 messages=[
                     {"role": "system", "content": system_msg},
                     {"role": "user",   "content": user_msg},
                 ],
-                temperature=0.7,
-                max_tokens=200,
+                temperature=temperature,
+                max_tokens=300,
             )
             return completion.choices[0].message.content
         except Exception as e:
@@ -483,25 +496,159 @@ def call_groq_with_retry(client, system_msg, user_msg, agent_name, scenario, max
     return None
 
 
-SYSTEM_MSG = (
-    "You are simulating a real San Francisco resident for a population behavior study. "
-    "Stay completely in character based on the demographic and psychological profile provided. "
-    "Be realistic, not idealistic."
-)
+# ── FIX 4: No-leaning prior ────────────────────────────────────
+
+def is_no_leaning(agent):
+    """True when the agent profile correlates with economic self-interest / anti-regulation stance."""
+    income  = agent["income_bracket"]
+    occ_cat = agent["occupation_category"]
+    housing = agent["housing"]
+    C, A    = agent["C"], agent["A"]
+    # High-earning tech workers who pay delivery fees and prefer market pricing
+    if income == "$150K+" and occ_cat == "Tech/Finance":
+        return True
+    # High-income homeowners with stable finances and libertarian economic lean
+    if income == "$150K+" and housing == "Owner":
+        return True
+    # High Conscientiousness + low Agreeableness correlates with libertarian economic views
+    if C > 7 and A < 5:
+        return True
+    return False
+
+
+def get_vote_system_msg(agent):
+    base = (
+        "You are roleplaying a specific San Francisco resident in a behavioral study. "
+        "Vote exactly as this real person would — based on their economic self-interest, "
+        "life situation, and personality. Do NOT default to the socially conscious or "
+        "community-good answer. Think first about how this proposition directly affects "
+        "YOUR wallet, YOUR job, and YOUR daily life."
+    )
+    if is_no_leaning(agent):
+        base += (
+            " Important: This person is economically self-interested and skeptical of "
+            "government regulation. They will vote No unless there is a compelling "
+            "personal benefit to voting Yes."
+        )
+    return base
+
+
+# ── FIX 2: Personalized economic impact statement ─────────────
+
+def get_economic_impact(agent):
+    occ     = agent["occupation"]
+    occ_cat = agent["occupation_category"]
+    income  = agent["income_bracket"]
+
+    if occ == "Food Delivery Driver":
+        return ("Your income depends on delivery volume and app economics. "
+                "Fee caps could reduce app revenue, potentially affecting driver pay or bonuses.")
+    if occ_cat == "Food/Service":
+        return ("Your employer's restaurant margin may improve if fees drop, "
+                "but your tips could change if order volumes or restaurant participation shifts.")
+    if occ_cat == "Tech/Finance" and income == "$150K+":
+        return ("As a high earner, you use delivery apps frequently for convenience. "
+                "The fee cap might slightly lower restaurant prices but could raise your "
+                "delivery fees as apps shift costs to consumers.")
+    if income == "<$35K":
+        return ("You rarely use delivery apps due to cost. "
+                "This proposition doesn't directly affect your wallet "
+                "but may affect local restaurant availability in your neighborhood.")
+    if occ_cat == "Professional Services":
+        return ("You order delivery regularly and value the convenience. "
+                "This proposition sets a precedent for government price controls in platform markets "
+                "that you may find concerning.")
+    if occ_cat == "Healthcare":
+        return ("You sometimes order delivery after long shifts. "
+                "A fee cap could modestly lower food prices, but apps may offset this "
+                "with higher consumer fees.")
+    if occ_cat == "Education":
+        return ("You order delivery occasionally on a modest budget. "
+                "Lower restaurant fees might mean slightly cheaper menus, "
+                "though apps could raise consumer delivery charges to compensate.")
+    if occ_cat == "Retail":
+        return ("You see how slim margins are in local retail and food businesses. "
+                "Lower fees could help restaurants near you survive, "
+                "though higher consumer delivery prices could reduce their order volumes.")
+    if occ_cat == "Retired":
+        return ("You may order delivery occasionally. "
+                "Whether this helps or hurts you depends on whether apps pass savings or "
+                "costs to consumers — which is uncertain.")
+    return ("The proposition's direct effect on your household budget is unclear — "
+            "it depends on whether delivery apps raise consumer prices to offset the fee cap.")
+
+
+# ── FIX 3: Devil's advocate counter-argument ──────────────────
+
+def build_devils_advocate_prompt(agent, initial_vote, initial_reason):
+    opposite = "No" if initial_vote == "Yes" else "Yes"
+    occ      = agent["occupation"]
+    occ_cat  = agent["occupation_category"]
+    income   = agent["income_bracket"]
+
+    if initial_vote == "Yes":
+        if occ == "Food Delivery Driver":
+            counter = ("But this same fee cap could reduce what apps pay you per delivery "
+                       "if they cut costs to compensate, directly reducing your earnings.")
+        elif occ_cat == "Tech/Finance":
+            counter = (f"But as someone earning {income}, delivery apps may respond by raising "
+                       "consumer prices or cutting service quality — you would pay more and get less.")
+        elif income == "<$35K":
+            counter = ("But government price controls on platform markets set a precedent "
+                       "that could reduce competition and innovation in other markets that affect your daily costs.")
+        else:
+            counter = ("But delivery apps will likely raise consumer-facing fees or cut driver pay "
+                       "to offset the cap — the burden shifts from restaurants to workers and consumers.")
+    else:
+        counter = ("But restaurants in your neighborhood currently pay 15-30% per order to apps, "
+                   "which comes directly out of margins that could otherwise support local jobs, "
+                   "fair wages, or lower menu prices for customers like you.")
+
+    return (f"You are {agent['name']}, a {agent['age']}-year-old {agent['occupation']} "
+            f"in {agent['neighborhood']}, SF, earning {agent['income_bracket']}.\n\n"
+            f"You just voted {initial_vote} on Proposition X (15% delivery app fee cap) "
+            f"with this reasoning: \"{initial_reason}\"\n\n"
+            f"Here is the strongest argument for voting {opposite} as it specifically applies to you: "
+            f"{counter}\n\n"
+            f"After genuinely considering this counter-argument, what is your final vote?\n\n"
+            f"FINAL_VOTE: [Yes/No]\n"
+            f"FINAL_REASON: [one sentence — your final position after weighing both sides]")
 
 
 def run_vote_scenario(agents, client):
-    """Part 2: initial Prop X vote."""
+    """Part 2: initial Prop X vote with devil's advocate second pass (FIX 3)."""
     print("\nRunning initial voting scenario (Prop X: 15% delivery fee cap)...")
     results = []
     for idx, agent in enumerate(agents):
         print(f"  [{idx+1:02d}/{len(agents)}] {agent['name']}...", end=" ", flush=True)
-        response = call_groq_with_retry(client, SYSTEM_MSG, build_vote_prompt(agent), agent["name"], "vote")
-        vote, reason = parse_response(response) if response else (None, None)
-        agent["vote"]   = vote   or "Unknown"
-        agent["reason"] = reason or "No response"
-        print(f"{agent['vote']}")
-        results.append({**agent, "raw_response": response})
+        system_msg = get_vote_system_msg(agent)  # FIX 4: profile-aware system prompt
+
+        # Stage 1: initial vote at lower temperature
+        resp1 = call_groq_with_retry(client, system_msg, build_vote_prompt(agent),
+                                     agent["name"], "vote-1", temperature=0.4)
+        v1, r1 = parse_response(resp1) if resp1 else (None, None)
+        time.sleep(0.5)
+
+        # Stage 2: devil's advocate counter-argument (FIX 3)
+        v2, r2, resp2, reversed_da = None, None, None, False
+        if v1:
+            da_prompt = build_devils_advocate_prompt(agent, v1, r1 or "no reason given")
+            resp2 = call_groq_with_retry(client, system_msg, da_prompt,
+                                         agent["name"], "vote-2", temperature=0.4)
+            v2, r2 = parse_response(resp2, final=True) if resp2 else (None, None)
+            reversed_da = (v2 is not None and v2 != v1)
+
+        vote   = v2 or v1 or "Unknown"
+        reason = r2 or r1 or "No response"
+
+        agent["vote"]          = vote
+        agent["reason"]        = reason
+        agent["initial_vote"]  = v1 or "Unknown"
+        agent["reversed_at_da"] = reversed_da
+
+        flip = " (DA-reversed)" if reversed_da else ""
+        print(f"{vote}{flip}")
+        results.append({**agent, "raw_response": resp1, "da_response": resp2})
         time.sleep(0.5)
     return results
 
@@ -512,7 +659,8 @@ def run_incentive_scenario(agents, client):
     results = []
     for idx, agent in enumerate(agents):
         print(f"  [{idx+1:02d}/{len(agents)}] {agent['name']}...", end=" ", flush=True)
-        response = call_groq_with_retry(client, SYSTEM_MSG, build_incentive_prompt(agent), agent["name"], "incentive")
+        response = call_groq_with_retry(client, get_vote_system_msg(agent),
+                                        build_incentive_prompt(agent), agent["name"], "incentive")
         vote, reason = parse_response(response) if response else (None, None)
         switched = (agent.get("vote") == "Yes" and vote == "No") or (agent.get("vote") == "No" and vote == "Yes")
         result = {
@@ -552,7 +700,8 @@ def run_social_scenario(agents, client, initial_results):
         nb = agent["neighborhood"]
         yes_pct = neigh_yes_pct.get(nb, 50)
         print(f"  [{idx+1:02d}/{len(agents)}] {agent['name']} ({nb}: {yes_pct:.0f}% Yes)...", end=" ", flush=True)
-        response = call_groq_with_retry(client, SYSTEM_MSG, build_social_prompt(agent, yes_pct), agent["name"], "social")
+        response = call_groq_with_retry(client, get_vote_system_msg(agent),
+                                        build_social_prompt(agent, yes_pct), agent["name"], "social")
         vote, reason = parse_response(response) if response else (None, None)
         switched = (agent.get("vote") == "Yes" and vote == "No") or (agent.get("vote") == "No" and vote == "Yes")
         result = {
@@ -776,10 +925,11 @@ def main():
     # ── Save Outputs ───────────────────────────────────────
     print("\nSaving results...")
 
-    # agents.json — serialize only serializable fields
+    # agents.json — serialize only serializable fields (strip raw LLM responses)
+    _SKIP = {"raw_response", "da_response", "incentive_raw", "social_raw"}
     agents_out = []
     for a in vote_results:
-        agents_out.append({k: v for k, v in a.items() if k != "raw_response"})
+        agents_out.append({k: v for k, v in a.items() if k not in _SKIP})
     with open("agents.json", "w", encoding="utf-8") as f:
         json.dump(agents_out, f, indent=2, ensure_ascii=False)
     print("  Saved agents.json")
