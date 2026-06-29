@@ -1,0 +1,5 @@
+requests
+groq
+pandas
+numpy
+python-dotenv
