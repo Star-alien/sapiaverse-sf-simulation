@@ -22,7 +22,7 @@ underrepresented — not the main issue though
 the devil's advocate step is the most interesting
 fix — forcing the model to argue the other side
 before finalizing the vote. drew okafor flipped
-yes→no, rosa garcia flipped no→yes. that's the
+no→yes, rosa garcia flipped no→yes. that's the
 kind of genuine deliberation the stanford paper
 talks about in the reflection mechanism.
 
